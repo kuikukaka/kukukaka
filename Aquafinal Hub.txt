@@ -3,7 +3,7 @@
 LRM_IsUserPremium=false
 LRM_KeyTier="keyless"
 LRM_LinkedDiscordID="\048"
-LRM_ScriptName="\090\101\110\104\117\098\098\102"
+LRM_ScriptName="\065\113\117\097\102\105\110\097\108\032\072\117\098"
 LRM_TotalExecutions=0
 LRM_SecondsLeft=math.huge
 LRM_UserNote="\078\111\116\032\115\112\101\099\105\102\105\101\100"
@@ -54,11 +54,11 @@ local function windyAskPerf()
     dim.Parent = gui
     local card = Instance.new("Frame")
     card.AnchorPoint = Vector2.new(0.5, 0.5); card.Position = UDim2.new(0.5, 0, 0.5, 0); card.Size = UDim2.fromOffset(400, 262)
-    card.BackgroundColor3 = Color3.fromRGB(25, 20, 60); card.BackgroundTransparency = 0.12; card.BorderSizePixel = 0
+    card.BackgroundColor3 = Color3.fromRGB(70, 15, 90); card.BackgroundTransparency = 0.12; card.BorderSizePixel = 0
     card.Parent = dim
     local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 22); cc.Parent = card
-    local cs = Instance.new("UIStroke"); cs.Color = Color3.fromRGB(0, 140, 255); cs.Transparency = 0.2; cs.Thickness = 1.6; cs.Parent = card
-    do local gr = Instance.new("UIGradient"); gr.Color = ColorSequence.new(Color3.fromRGB(10, 60, 180), Color3.fromRGB(90, 30, 200)); gr.Rotation = 45; gr.Parent = card end
+    local cs = Instance.new("UIStroke"); cs.Color = Color3.fromRGB(255, 70, 200); cs.Transparency = 0.2; cs.Thickness = 1.6; cs.Parent = card
+    do local gr = Instance.new("UIGradient"); gr.Color = ColorSequence.new(Color3.fromRGB(255, 40, 170), Color3.fromRGB(140, 30, 230)); gr.Rotation = 45; gr.Parent = card end
     local sc = Instance.new("UIScale"); sc.Parent = card
     pcall(function()
         local vp = workspace.CurrentCamera.ViewportSize
@@ -85,8 +85,8 @@ local function windyAskPerf()
         b.MouseButton1Click:Connect(function() choice = val end)
         return b
     end
-    btn("Máy Mạnh", 20, Color3.fromRGB(0, 120, 255), Color3.new(1, 1, 1), "high")
-    btn("Máy Yếu", 208, Color3.fromRGB(130, 50, 255), Color3.new(1, 1, 1), "low")
+    btn("Máy Mạnh", 20, Color3.fromRGB(235, 50, 175), Color3.new(1, 1, 1), "high")
+    btn("Máy Yếu", 208, Color3.fromRGB(150, 40, 240), Color3.new(1, 1, 1), "low")
     local t0 = tick()
     while not choice and tick() - t0 < 90 do task.wait(0.1) end
     pcall(function() gui:Destroy() end)
@@ -330,7 +330,7 @@ do
         Subtitle = "Aquafinal Hub",
         Icon = LOGO,
         Keybind = Enum.KeyCode.LeftControl,
-        ConfigurationSaving = {FolderName = "ZenHubNextGen"},
+        ConfigurationSaving = {FolderName = "AquafinalHub"},
     })
 
     pcall(function()
@@ -5533,7 +5533,7 @@ iceWalk = v18
 -- Update Log tab (shows what changed in each script version)
 local function ZenUpdateLogInit(UI)
     local SCRIPT_VERSION = "2.5.0"
-    local VERSION_FILE = "ZenHubNextGen_last_version.txt"
+    local VERSION_FILE = "AquafinalHub_last_version.txt"
     local LOGO = getgenv().WindyLogo
 
     -- Newest first. To publish an update: add a new entry on top and bump SCRIPT_VERSION above.
@@ -5687,7 +5687,7 @@ end
 
 task.spawn(function()
     local ok, err = pcall(ZenUpdateLogInit, tbl.UpdateLog)
-    if not ok then warn("[ZenHub][UpdateLog] failed to start: " .. tostring(err)) end
+    if not ok then warn("[Aquafinal Hub][UpdateLog] failed to start: " .. tostring(err)) end
 end)
 
 -- Your time & date (Info tab sub category)
@@ -5755,7 +5755,7 @@ end
 
 task.spawn(function()
     local ok, err = pcall(ZenTimeInit, tbl.Info)
-    if not ok then warn("[ZenHub][Time] failed to start: " .. tostring(err)) end
+    if not ok then warn("[Aquafinal Hub][Time] failed to start: " .. tostring(err)) end
 end)
 
 -- Discord webhooks (Mirage / Full Moon / Kitsune / Fruit / Boss) - from webhooks_updated.lua
@@ -5998,7 +5998,7 @@ end
 
 task.spawn(function()
     local ok, err = pcall(ZenWebhooksInit, tbl.Misc)
-    if not ok then warn("[ZenHub][Webhooks] failed to start: " .. tostring(err)) end
+    if not ok then warn("[Aquafinal Hub][Webhooks] failed to start: " .. tostring(err)) end
 end)
 
 -- Auto Secret Quest (from BananaCat_SecretQuest_Integration)
